@@ -1,0 +1,25 @@
+{
+  "role": "baak",
+  "examples": {
+    "approval_krs_batch": {
+      "request": {
+        "krs_ids": [12, 13, 14],
+        "status": "disetujui",
+        "approval_note": "Disetujui melalui backoffice mobile"
+      },
+      "response": {
+        "success": true,
+        "message": "Approval batch KRS selesai diproses.",
+        "data": {
+          "processed": [
+            {
+              "id": 12,
+              "status": "disetujui"
+            }
+          ],
+          "skipped": []
+        }
+      }
+    }
+  }
+}

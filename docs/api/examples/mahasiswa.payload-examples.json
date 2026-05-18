@@ -1,0 +1,37 @@
+{
+  "role": "mahasiswa",
+  "examples": {
+    "login": {
+      "request": {
+        "email": "mahasiswa-api@example.com",
+        "password": "Password123!",
+        "device_name": "Android Mahasiswa"
+      }
+    },
+    "submit_presensi": {
+      "request": {
+        "kelas_kuliah_id": 10,
+        "presensi_pertemuan_id": 3
+      },
+      "response": {
+        "success": true,
+        "message": "Presensi berhasil disimpan.",
+        "data": {
+          "item": {
+            "id": 55,
+            "status": "hadir",
+            "waktu_presensi": "2026-05-02T04:30:00+08:00"
+          }
+        }
+      }
+    },
+    "submit_tugas": {
+      "request": {
+        "kelas_kuliah_id": 10,
+        "tugas_kuliah_id": 21,
+        "catatan": "Pengumpulan lewat mobile app",
+        "link_url": "https://drive.example.com/file/jawaban"
+      }
+    }
+  }
+}

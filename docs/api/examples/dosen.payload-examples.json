@@ -1,0 +1,39 @@
+{
+  "role": "dosen",
+  "examples": {
+    "buat_tugas": {
+      "request": {
+        "kelas_kuliah_id": 10,
+        "pertemuan": 5,
+        "judul": "Quiz API Mobile",
+        "deskripsi": "Kerjakan dan upload sebelum deadline",
+        "deadline": "2026-05-10 23:59:00"
+      }
+    },
+    "nilai_pengumpulan": {
+      "request": {
+        "nilai": 88,
+        "feedback": "Jawaban sudah baik, pertahankan."
+      },
+      "response": {
+        "success": true,
+        "message": "Nilai pengumpulan berhasil disimpan.",
+        "data": {
+          "item": {
+            "id": 9,
+            "nilai": 88,
+            "feedback": "Jawaban sudah baik, pertahankan."
+          }
+        }
+      }
+    },
+    "buka_presensi": {
+      "request": {
+        "kelas_kuliah_id": 10,
+        "pertemuan": 6,
+        "tanggal": "2026-05-12",
+        "topik": "Pengantar Integrasi API"
+      }
+    }
+  }
+}

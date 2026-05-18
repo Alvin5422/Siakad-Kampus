@@ -1,0 +1,35 @@
+{
+  "role": "superadmin",
+  "examples": {
+    "update_user_status": {
+      "request": {
+        "status": "aktif"
+      }
+    },
+    "send_reset_link": {
+      "response": {
+        "success": true,
+        "message": "Link reset password berhasil dikirim.",
+        "data": {
+          "item": {
+            "id": 6,
+            "email": "mahasiswa-api@example.com"
+          }
+        }
+      }
+    },
+    "create_logical_backup": {
+      "response": {
+        "success": true,
+        "message": "Backup logis berhasil dibuat.",
+        "data": {
+          "item": {
+            "id": 3,
+            "label": "Backup SIAKAD 2026-05-02 10-30-00",
+            "status": "ready"
+          }
+        }
+      }
+    }
+  }
+}

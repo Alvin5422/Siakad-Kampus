@@ -1,0 +1,138 @@
+{
+  "info": {
+    "name": "SIAKAD STIKS API v1",
+    "_postman_id": "b3538d8b-2a4d-4c26-8e3d-1de8d25f9c61",
+    "description": "Collection integrasi untuk tim mobile dan frontend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" },
+    { "key": "token", "value": "" },
+    { "key": "tugas_id", "value": "1" },
+    { "key": "pengumpulan_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"mahasiswa-api@example.com\",\n  \"password\": \"Password123!\",\n  \"device_name\": \"Android Mahasiswa\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/v1/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mahasiswa",
+      "item": [
+        {
+          "name": "KHS",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/v1/mahasiswa/khs?per_page=10"
+          }
+        },
+        {
+          "name": "Submit Presensi",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kelas_kuliah_id\": 10,\n  \"presensi_pertemuan_id\": 3\n}"
+            },
+            "url": "{{base_url}}/api/v1/mahasiswa/presensi"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dosen",
+      "item": [
+        {
+          "name": "Daftar Pengumpulan Tugas",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/v1/dosen/tugas/{{tugas_id}}/pengumpulan"
+          }
+        },
+        {
+          "name": "Nilai Pengumpulan Tugas",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nilai\": 88,\n  \"feedback\": \"Bagus\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/dosen/tugas/{{tugas_id}}/pengumpulan/{{pengumpulan_id}}/nilai"
+          }
+        }
+      ]
+    },
+    {
+      "name": "BAAK",
+      "item": [
+        {
+          "name": "Approval Batch KRS",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"krs_ids\": [12, 13],\n  \"status\": \"disetujui\",\n  \"approval_note\": \"Batch approve dari Postman\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/baak/krs/approvals/batch"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Superadmin",
+      "item": [
+        {
+          "name": "Daftar User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/v1/superadmin/users?per_page=10"
+          }
+        },
+        {
+          "name": "Daftar Backup",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/v1/superadmin/backups"
+          }
+        }
+      ]
+    }
+  ]
+}

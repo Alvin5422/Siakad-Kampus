@@ -1,0 +1,248 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "SIAKAD STIKS API",
+    "version": "1.0.0",
+    "description": "Kontrak API utama untuk mobile app, portal eksternal, dan layanan integrasi internal kampus."
+  },
+  "servers": [
+    {
+      "url": "https://siakad.example.ac.id",
+      "description": "Production"
+    },
+    {
+      "url": "http://127.0.0.1:8000",
+      "description": "Local development"
+    }
+  ],
+  "tags": [
+    { "name": "Auth" },
+    { "name": "Mahasiswa" },
+    { "name": "Dosen" },
+    { "name": "BAAK" },
+    { "name": "Superadmin" }
+  ],
+  "paths": {
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Login API",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "password", "device_name"],
+                "properties": {
+                  "email": { "type": "string", "format": "email" },
+                  "password": { "type": "string" },
+                  "device_name": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Login berhasil" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+    "/api/v1/mahasiswa/khs": {
+      "get": {
+        "tags": ["Mahasiswa"],
+        "summary": "Daftar KHS mahasiswa",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "in": "query", "name": "tahun_akademik_id", "schema": { "type": "integer" } },
+          { "in": "query", "name": "per_page", "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": { "description": "OK" },
+          "401": { "$ref": "#/components/responses/UnauthorizedError" },
+          "403": { "$ref": "#/components/responses/ForbiddenError" }
+        }
+      }
+    },
+    "/api/v1/mahasiswa/presensi": {
+      "post": {
+        "tags": ["Mahasiswa"],
+        "summary": "Submit presensi mahasiswa",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["kelas_kuliah_id", "presensi_pertemuan_id"],
+                "properties": {
+                  "kelas_kuliah_id": { "type": "integer" },
+                  "presensi_pertemuan_id": { "type": "integer" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Presensi berhasil" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+    "/api/v1/dosen/tugas/{tugas}/pengumpulan/{pengumpulan}/nilai": {
+      "post": {
+        "tags": ["Dosen"],
+        "summary": "Nilai pengumpulan tugas mahasiswa",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "in": "path", "name": "tugas", "required": true, "schema": { "type": "integer" } },
+          { "in": "path", "name": "pengumpulan", "required": true, "schema": { "type": "integer" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nilai": { "type": "number" },
+                  "feedback": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Nilai pengumpulan berhasil disimpan" },
+          "403": { "$ref": "#/components/responses/ForbiddenError" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+    "/api/v1/baak/krs/approvals/batch": {
+      "post": {
+        "tags": ["BAAK"],
+        "summary": "Approval KRS batch",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["krs_ids", "status"],
+                "properties": {
+                  "krs_ids": {
+                    "type": "array",
+                    "items": { "type": "integer" }
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": ["disetujui", "ditolak"]
+                  },
+                  "approval_note": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Batch approval selesai" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+    "/api/v1/superadmin/users": {
+      "get": {
+        "tags": ["Superadmin"],
+        "summary": "Daftar user superadmin",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "in": "query", "name": "search", "schema": { "type": "string" } },
+          { "in": "query", "name": "role", "schema": { "type": "string" } },
+          { "in": "query", "name": "status", "schema": { "type": "string" } },
+          { "in": "query", "name": "per_page", "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": { "description": "OK" },
+          "401": { "$ref": "#/components/responses/UnauthorizedError" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "Token"
+      }
+    },
+    "responses": {
+      "UnauthorizedError": {
+        "description": "Token tidak ditemukan atau tidak valid",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/ErrorResponse" },
+            "example": {
+              "success": false,
+              "message": "Token API tidak valid atau sudah kedaluwarsa.",
+              "error": { "code": "API_TOKEN_INVALID", "status": 401 }
+            }
+          }
+        }
+      },
+      "ForbiddenError": {
+        "description": "Akses role ditolak",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/ErrorResponse" },
+            "example": {
+              "success": false,
+              "message": "Anda tidak memiliki akses ke endpoint API ini.",
+              "error": { "code": "API_ROLE_FORBIDDEN", "status": 403 }
+            }
+          }
+        }
+      },
+      "ValidationError": {
+        "description": "Validasi request gagal",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/ErrorResponse" },
+            "example": {
+              "success": false,
+              "message": "Validasi request gagal.",
+              "error": {
+                "code": "API_VALIDATION_ERROR",
+                "status": 422,
+                "details": {
+                  "email": ["Field email wajib diisi."]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean", "example": false },
+          "message": { "type": "string" },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": { "type": "string" },
+              "status": { "type": "integer" },
+              "details": { "type": "object" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

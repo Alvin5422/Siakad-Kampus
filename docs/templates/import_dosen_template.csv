@@ -1,0 +1,3 @@
+nama,program_studi_kode,nidn,kode_dosen,email,password,bidang_keahlian,ktp_scan,npwp_scan,ijazah_terakhir,sertifikat_dosen
+Contoh Dosen Tetap,SI,1988000012,DSN-012,dosen.tetap12@kampus.ac.id,Dsn0012!,Sistem Informasi dan Basis Data,docs/dosen/DSN-012-ktp.pdf,docs/dosen/DSN-012-npwp.pdf,docs/dosen/DSN-012-ijazah.pdf,docs/dosen/DSN-012-sertifikat.pdf
+Contoh Dosen Praktisi,SI,,DSN-PRK-01,dosen.praktisi01@kampus.ac.id,Dsn1001!,Praktik Industri dan Audit Sistem,docs/dosen/DSN-PRK-01-ktp.pdf,,docs/dosen/DSN-PRK-01-ijazah.pdf,
